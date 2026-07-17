@@ -1,13 +1,15 @@
 import { Hono } from 'hono'
 import { getTodos } from './db/queries';
+import { auth } from './lib/auth';
 
-const app = new Hono();
+const app = new Hono().basePath('/api');
 
 const router = app
+app.on(["POST", "GET"], "/auth/*", (c) => auth.handler(c.req.raw))
 .get('/', (c) => {
   return c.text('Hello Hono!')
 })
-.get('/api/todos', async (c) => {
+.get('/todos', async (c) => {
    try {
     const todos = await getTodos();
     return c.json(todos);
@@ -16,7 +18,7 @@ const router = app
     return c.json({ error: 'Failed to fetch todos' }, 500);
    }
 })
-.get('/api/people', (c) => {
+.get('/people', (c) => {
   const people = [
     { id: 1, name: 'Alice' },
     { id: 2, name: 'Bob' },
