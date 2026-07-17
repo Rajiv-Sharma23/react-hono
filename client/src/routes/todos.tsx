@@ -1,16 +1,28 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import { hc } from 'hono/client'
 import { useQuery } from '@tanstack/react-query'
 import type { AppType } from '../../../server/src'
 import { CircleX } from 'lucide-react'
+import { authClient } from '#/lib/auth-client'
+import { useEffect } from 'react'
 
-const client = hc<AppType>('/')
+const client = hc<AppType>('http://localhost:3000') as any
 
 export const Route = createFileRoute('/todos')({
   component: RouteComponent,
 })
 
 function RouteComponent() {
+  const navigate = useNavigate() // TanStack Router ka navigate hook
+  const { data: session, isPending } = authClient.useSession()
+
+  // Safe Client-side Redirection: Agar user already logged in nahi hai
+  useEffect(() => {
+    if (!session) {
+      navigate({ to: '/signup' })
+    }
+  }, [session, navigate])
+
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ['todoList'],
     queryFn: async () => {
@@ -35,8 +47,11 @@ function RouteComponent() {
         </>
       )}
       {isError && (
-        <div role="alert" className="alert alert-error alert-soft bg-red-500 text-white mt-4">
-         <CircleX />
+        <div
+          role="alert"
+          className="alert alert-error alert-soft bg-red-500 text-white mt-4"
+        >
+          <CircleX />
           <span>{error.message}</span>
         </div>
       )}

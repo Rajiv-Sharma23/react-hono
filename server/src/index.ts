@@ -1,8 +1,17 @@
 import { Hono } from 'hono'
 import { getTodos } from './db/queries';
 import { auth } from './lib/auth';
+import {cors} from 'hono/cors'
 
 const app = new Hono().basePath('/api');
+
+// 1. CORS Setup (OPTIONS requests ko handle karne ke liye)
+app.use('/*', cors({
+  origin: 'http://localhost:3001', // Aapke Frontend ka exact URL
+  credentials: true,               // Better-Auth cookies ke liye mandatory hai
+  allowHeaders: ['Content-Type', 'Authorization'],
+  allowMethods: ['POST', 'GET', 'OPTIONS'],
+}))
 
 const router = app
 app.on(["POST", "GET"], "/auth/*", (c) => auth.handler(c.req.raw))

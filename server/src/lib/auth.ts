@@ -8,12 +8,6 @@ if (!process.env.CLIENT_URL) {
   throw new Error("CLIENT_URL is not defined in the environment variables.");
 }
 
-if (!process.env.BETTER_AUTH_SECRET) {
-  throw new Error(
-    "BETTER_AUTH_SECRET is not defined in the environment variables.",
-  );
-}
-
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "pg",
@@ -22,6 +16,18 @@ export const auth = betterAuth({
   emailAndPassword: {
     enabled: true,
   },
-  trustedOrigins: [process.env.CLIENT_URL],
+  
+  // Dev environment ke saare edge-cases handle karne ke liye array badhayein
+  trustedOrigins: [
+    process.env.CLIENT_URL,
+    "http://localhost:3001",
+    "http://127.0.0.1:3001"
+  ],
+
+  // advanced: {
+  //   // Cross-origin ports handling ke liye ise true rakhna zaroori hai
+  //   crossSubdomainsConnection: true,
+  // },
+
   plugins: [openAPI()],
 });
