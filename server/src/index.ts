@@ -27,14 +27,14 @@ app.on(["POST", "GET"], "/auth/*", (c) => auth.handler(c.req.raw))
     return c.json({ error: 'Failed to fetch todos' }, 500);
    }
 })
-.get('/people', (c) => {
-  const people = [
-    { id: 1, name: 'Alice' },
-    { id: 2, name: 'Bob' },
-    { id: 3, name: 'Charlie' },
-  ]
-  return c.json(people)
-});
+// .get('/people', (c) => {
+//   const people = [
+//     { id: 1, name: 'Alice' },
+//     { id: 2, name: 'Bob' },
+//     { id: 3, name: 'Charlie' },
+//   ]
+//   return c.json(people)
+// });
 
 export type AppType = typeof router;
 export default app

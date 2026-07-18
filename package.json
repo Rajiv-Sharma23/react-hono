@@ -21,6 +21,7 @@
     "@types/bun": "latest",
     "@types/pg": "^8.20.0",
     "concurrently": "^10.0.3",
+    "dev": "^0.1.5",
     "drizzle-kit": "^0.31.10",
     "drizzle-seed": "^0.3.1"
   }
