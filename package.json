@@ -11,6 +11,8 @@
     "db:seed": "bun run ./script/seed-local-db.ts"
   },
   "dependencies": {
+    "better-auth": "^1.6.23",
+    "cors": "^2.8.6",
     "drizzle-orm": "^0.45.2",
     "hono": "^4.12.23",
     "pg": "^8.21.0"
@@ -19,6 +21,7 @@
     "@types/bun": "latest",
     "@types/pg": "^8.20.0",
     "concurrently": "^10.0.3",
+    "dev": "^0.1.5",
     "drizzle-kit": "^0.31.10",
     "drizzle-seed": "^0.3.1"
   }
